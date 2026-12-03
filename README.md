@@ -8,6 +8,10 @@ Use Node 20 or newer. From this folder run `node scripts/preview.mjs`, then open
 
 Run `node scripts/build.mjs` to produce the deployable Worker at dist/server/index.js. The build embeds the static assets and the elevation proxy in one ES module. The source files remain in dist/; do not edit generated dist/server/index.js.
 
+## Live site (GitHub Pages)
+
+The public repo deploys `dist/` to GitHub Pages via `.github/workflows/pages.yml`. Pages can't run the Copernicus tile proxy, so on `*.github.io` the app uses a Cloudflare Worker instead: `https://terrain-dem-proxy.siavash-tohidi.workers.dev`. Its source is in `worker/` (it reuses `server/handler.js` and only allows requests from the GitHub Pages site and the local preview). Redeploy it with `npx wrangler deploy` from the `worker` folder.
+
 ## Features
 
 - Draw rectangle, circle, polygon, and freehand selections on the map. Choose Build terrain to apply the drawn boundary. Non-crossing polygons are supported; holes are not. Selection dimensions range from 100 m to 30 km.
